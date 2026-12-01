@@ -11,11 +11,34 @@ class BoardView extends Page {
     }
 
     get case () {
-        return $('div[data-testid="cases-board-card-"]')
+        return $('div[data-testid="cases-board-card-(urllink)"]')
     }
 
     get firstCase () {
         return $('.fui-Link')
+    }
+
+    get newColumn () {
+        return $('div[data-testid="cases-board-column-New-New"]')
+    }
+    get activeColumn () {
+        return $('div[data-testid="cases-board-column-Active-Active"]')
+    }
+    get completedColumn () {
+        return $('div[data-testid="cases-board-column-Completed-Completed"]')
+    }
+    get closedColumn () {
+        return $('div[data-testid="cases-board-column-Closed-Closed"]')
+    }
+    get status () {
+        return $('span"Status: " "%"')
+    }
+
+    
+
+    async goToBoard() {
+        await this.openCases.click();
+        await this.board.click();
     }
 
 }

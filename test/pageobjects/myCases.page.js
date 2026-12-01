@@ -6,6 +6,8 @@ class MyCases extends Page {
         return $('button[data-testid="link-button-Create Case"]')
     }
 
+    
+
 
 
 }

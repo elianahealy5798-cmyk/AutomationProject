@@ -3,21 +3,39 @@ import Page from './page.js';
 
 class CaseDocuments extends Page {
     get caseDocumentsButton () {
-        return $('button[value="caseDocuments"]'); // 
+        return $('button[value="caseDocuments"]'); 
     } 
 
      get uploadButton () {
-        return $('button[data-testid="documents-upload-btn"]'); // 
+        return $('button[data-testid="documents-upload-btn"]'); 
     } 
 
      get moreButton () {
-        return $('button[data-testid="documents-more-options-button"]'); // 
+        return $('button[data-testid="documents-more-options-button"]'); 
     } 
 
-    get idkyet() {
-        return $$('[data-testid^="vert-nav-recent-case-"]');
+    get refreshButton () {
+        return $('div[data-testid="documents-refresh-btn"]')
     }
 
+    get adminButton () {
+        return $('div[data-testid="documents-admin-actions-submenu"]')
+    }
+
+    get deletedButton () {
+        return $('div[data-testid="view-edit-case-delete-menu-item"]')
+    }
+
+    get purgeButton () {
+        return $('div[data-testid="documents-purge-selected-btn"]')
+    }
+
+    get restoreButton () {
+        return $('div[data-testid="documents-restore-selected-btn"]')
+    }
+    
+
+    
 }
 
 export default new CaseDocuments();
