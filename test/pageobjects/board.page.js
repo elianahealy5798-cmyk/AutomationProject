@@ -30,11 +30,21 @@ class BoardView extends Page {
     get closedColumn () {
         return $('div[data-testid="cases-board-column-Closed-Closed"]')
     }
-    get status () {
-        return $('span"Status: " "%"')
+    
+
+    get anyColumn () {
+        return $$(`(div[data-testid="cases-board"][children)`)
     }
 
-    
+    get caseLinks () {
+        return $$('class^="fui-Link "')
+    }
+
+    get status () {
+        return $('span" ^Status: " "%"')
+    }
+
+    //fui-Text only column titles
 
     async goToBoard() {
         await this.openCases.click();

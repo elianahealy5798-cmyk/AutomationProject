@@ -31,13 +31,17 @@ The case isn’t able to be clicked
 */
 
 //        await LoginPage.logout();
-
+        await MyCases.textBox.setValue(`r`)
+        await expect().toHaveText('%r%')
+        // children in case row group have r --not by case type or status?--
+        //then repeat for each thing
 
 /*
         searchbox
 
         reordering tabs
-*/
+        */
+       await headers[0].gettext()
     })})
 
 describe('Board test', () => {

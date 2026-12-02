@@ -34,6 +34,7 @@ class CaseDocuments extends Page {
         return $('div[data-testid="documents-restore-selected-btn"]')
     }
     
+    
 
     
 }
