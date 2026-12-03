@@ -5,44 +5,56 @@ import CaseDocuments from '../pageobjects/documents.page.js'
 import BoardView from '../pageobjects/board.page.js'
 import MyLogin from '../pageobjects/mylogin.page.js'
 
-describe('login', () => {
-    it('should function', async () => {
+describe('Login Page', () => {
+    it('Logs in', async () => {
         await browser.deleteAllCookies()
         await LoginPage.open();
-        await LoginPage.login(MyLogin.username, MyLogin.password); //Replace inside () with `yourusername, yourpassword`
+        await LoginPage.login(MyLogin.username, MyLogin.password);//Replace inside () with `yourusername, yourpassword`
+        await browser.pause(3000) //needed in this specific case
+        await browser.refresh()
     })})
 describe('MyCases test', () => {
-    it('should function', async () => {
+    it('create case', async () => {
         await MyCases.createCase.click()
         await expect(browser).toHaveUrl('https://app.thecasework.com/case/new')
         await browser.back();
+    })
+    it('brought to cases', async () => {
+        const rowCount = await MyCases.allGridRows.length
+        for (let position = 1; position <= rowCount; position++) {
+            const row = await MyCases.getRowPositions(position)
+            await MyCases.getRowPositions(position);
+            //await MyCases.caseLink.click()
+            //await browser.pause()
+            //await browser.back();
+            await row.doubleClick();
+            //expect text to match cause idk what else to confimr
+            //await browser.pause() 
+            await browser.back();
+    }})
+    it('scroll to last case', async () => {
+        const row = await MyCases.allGridRows
+        const lastRow = row[row.length - 1]
+        await lastRow.scrollIntoView();
+        await expect(lastRow).toBeDisplayedInViewport();
+    })
 /*
-Test steps
-Cases listed bring to right case
-Clicking anywhere else on that row
-Scrolling the list 
 Click under My Cases where a case would be if the box was longer
-Expected Test Step Results
-Corresponding case to one clicked is brought up
-Clicking only highlight case for a second, Double clicking brings up corresponding case
-The list of cases scroll, showing the other cases that were hidden
 The case isn’t able to be clicked
-
+/*
+searchbox
+reordering tabs
 */
-
-//        await LoginPage.logout();
+    it('search filter', async () => {
         await MyCases.textBox.setValue(`r`)
-        await expect().toHaveText('%r%')
+        await expect(MyCases.allGridRows).toHaveText(expect.stringContaining('r'));
+    })
+
         // children in case row group have r --not by case type or status?--
         //then repeat for each thing
 
-/*
-        searchbox
-
-        reordering tabs
-        */
-       await headers[0].gettext()
-    })})
+       //await headers[0].gettext()
+    })
 
 describe('Board test', () => {
     it('should function', async () => {
@@ -81,13 +93,13 @@ empty status columns say No cases in small text
 // // })
 
 /*
-Test steps
+
 Grab a case and remaining in the same column, move it 
 Grab a case and move it anywhere besides any of the columns
 While the case is updating statuses from moving columns, click and drag the same case
 Repeat step 3 with a case besides the one being updated
 Click a column or inside it, not a case
-Expected Test Step Results
+
 The case remains in same column and can’t change order of cases in column
 Same as step 1, if pulled outside the window, nothing happens or case code is pasted on text prompt 
 The case can’t be dragged and being updating the status isn’t interrupted
@@ -105,12 +117,12 @@ Nothing happens
         await expect()
 
 /*
-Test Steps
+
 Click the name of any case
 Click on document tab
 Click upload button
 Choose any type of file to upload
-Expected Test Step Results
+
 Corresponding case page is opened
 Document tab is brought up
 Your computer’s file explorer is open up
@@ -131,6 +143,7 @@ The file is permanently deleted with no way to restore through theCaseWork
 */
 //         // await $('#file-upload').setFiles('/path/to/file.png')
 //         // await $('#file-upload').setFiles(['/path/to/a.png', '/path/to/b.png'])
+        await LoginPage.logout()
      })})
 
 

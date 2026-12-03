@@ -11,11 +11,11 @@ class BoardView extends Page {
     }
 
     get case () {
-        return $('div[data-testid="cases-board-card-(urllink)"]')
+        return $('div[data-testid^="cases-board-card-"]')
     }
 
-    get firstCase () {
-        return $('.fui-Link')
+    get caseLinks () {
+        return $$('.fui-Link')
     }
 
     get newColumn () {
@@ -33,12 +33,9 @@ class BoardView extends Page {
     
 
     get anyColumn () {
-        return $$(`(div[data-testid="cases-board"][children)`)
+        return $$(`div[data-testid^="cases-board-"]`)
     }
 
-    get caseLinks () {
-        return $$('class^="fui-Link "')
-    }
 
     get status () {
         return $('span" ^Status: " "%"')

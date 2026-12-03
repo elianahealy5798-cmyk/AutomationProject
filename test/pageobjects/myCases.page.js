@@ -18,11 +18,11 @@ class MyCases extends Page {
     }
 
     get caseLink () {
-        return $$('class^="fui-Link"')
+        return $$('.fui-Link')
     }
 
     get allGridRows() {
-        return $$('class^="fui-DataGridRow fui-TableRow');
+        return $$('.fui-DataGridBody.fui-TableBody > .fui-DataGridRow.fui-TableRow');
     }
 
     get allGridRowsText() {
@@ -33,8 +33,13 @@ class MyCases extends Page {
         return $$('.fui-DataGridHeader [role="columnheader"]') 
     }
 
-    headers = await this.columnHeaders
-    rows = await this.allGridRows
+    async getRowPositions(position) {
+        const rows = await this.allGridRows
+        return rows[position - 1]
+    }
+
+    // headers = await this.columnHeaders
+    // rows = await this.allGridRows
 
     //`([//div[@--][------][0])` example
     // role=row[anychild][]
