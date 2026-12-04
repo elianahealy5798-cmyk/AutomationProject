@@ -10,9 +10,9 @@ describe('Login Page', () => {
         await browser.deleteAllCookies()
         await LoginPage.open();
         await LoginPage.login(MyLogin.username, MyLogin.password);//Replace inside () with `yourusername, yourpassword`
-        await browser.pause(3000) //needed in this specific case
-        await browser.refresh()
+        await LoginPage.logoutLink.waitForDisplayed({ timeout: 3000 }).catch(() => browser.refresh());
     })})
+    
 describe('MyCases test', () => {
     it('create case', async () => {
         await MyCases.createCase.click()
@@ -46,19 +46,35 @@ searchbox
 reordering tabs
 */
     it('search filter', async () => {
-        await MyCases.textBox.setValue(`r`)
-        await expect(MyCases.allGridRows).toHaveText(expect.stringContaining('r'));
-    })
+        for (const filters of MyCases.filters) {
+            await MyCases.xButton.click()
+            await expect(MyCases.textBox).toHaveValue('')
+            await MyCases.textBox.setValue(filters)
 
-        // children in case row group have r --not by case type or status?--
-        //then repeat for each thing
+            //await expect(MyCases.allGridRows).toHaveValue(expect.stringContaining(filters))
+            const names = await $$(MyCases.allGridRows).map(el => el.getText())
+            return names.length > 0 && names.every(n => n.toLowerCase().includes(filters))
+            //browser.pause()
+        }
+
+    })
 
        //await headers[0].gettext()
     })
 
 describe('Board test', () => {
-    it('should function', async () => {
+    it('should open board view', async () => {
         await BoardView.goToBoard()
+        await browser.pause()
+        const columnName = await BoardView.anyColumn.getText()
+
+        for (const eachColumn of columnName)
+            await BoardView.caseLinks.click();
+            eachColumntext == `.fui-text` `"status:" "(currentcasestatus)"`
+
+            await browser.back()
+            await BoardView.board.click()
+        
         await expect()
 
 //        for loop

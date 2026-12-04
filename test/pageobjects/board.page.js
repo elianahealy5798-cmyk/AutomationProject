@@ -31,6 +31,9 @@ class BoardView extends Page {
         return $('div[data-testid="cases-board-column-Closed-Closed"]')
     }
     
+    get mainBoard () {
+        return $(`div[data-testid^="cases-board"]`)
+    }
 
     get anyColumn () {
         return $$(`div[data-testid^="cases-board-"]`)

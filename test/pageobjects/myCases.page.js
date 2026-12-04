@@ -14,7 +14,7 @@ class MyCases extends Page {
 
 
     get xButton () {
-        return $('*[@id=^"infolabel- "]/span/span[2]/button')
+        return $('.fui-Input__contentAfter')
     }
 
     get caseLink () {
@@ -37,6 +37,8 @@ class MyCases extends Page {
         const rows = await this.allGridRows
         return rows[position - 1]
     }
+
+    filters = ['r', '', ' ', '@']
 
     // headers = await this.columnHeaders
     // rows = await this.allGridRows
