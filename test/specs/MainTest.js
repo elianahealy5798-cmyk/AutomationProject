@@ -1,9 +1,9 @@
 import { browser,expect } from '@wdio/globals'
-import LoginPage from '../pageobjects/login.page.js'
-import MyCases from '../pageobjects/myCases.page.js'
-import CaseDocuments from '../pageobjects/documents.page.js'
-import BoardView from '../pageobjects/board.page.js'
-import MyLogin from '../pageobjects/mylogin.page.js'
+import LoginPage from '../pageobjects/login.js'
+import MyCases from '../pageobjects/myCases.js'
+import CaseDocuments from '../pageobjects/documents.js'
+import BoardView from '../pageobjects/board.js'
+import MyLogin from '../pageobjects/mylogin.js'
 
 describe('Login Page', () => {
     it('Logs in', async () => {
@@ -65,17 +65,22 @@ reordering tabs
 describe('Board test', () => {
     it('should open board view', async () => {
         await BoardView.goToBoard()
-        await browser.pause()
-        const columnName = await BoardView.anyColumn.getText()
+        //await browser.pause()
+    })
+    it('check each status', async () => {
+        const columnName = await BoardView.columnname
 
         for (const eachColumn of columnName)
             await BoardView.caseLinks.click();
-            eachColumntext == `.fui-text` `"status:" "(currentcasestatus)"`
+            await expect(BoardView.status).toHaveText(columnName)
 
             await browser.back()
             await BoardView.board.click()
-        
-        await expect()
+    })
+    it('messy status check', async () => {
+        const nameone = await BoardView.newColumn.getText()
+        await BoardView.caseLinks.click();
+        await expect(BoardView.status).toHaveText(nameone)
 
 //        for loop
 /*      checks name of column and stores it
@@ -128,20 +133,21 @@ Nothing happens
      })})
 
  describe('Documents test', () => {
-    it('should function', async () => {
-        await 
-        await expect()
+    it('bring to documents', async () => {
+        await CaseDocuments.dashboard.click()
+        await MyCases.allGridRows[0].doubleClick()
+        await CaseDocuments.caseDocumentsButton.click()
+    })  
+    it('upload', async () => {
+        await CaseDocuments.uploadButton.click()
+    })
+    it('other options', async () => {
+        await CaseDocuments.moreButton.click()
+        await CaseDocuments.refreshButton.click()
+    
 
 /*
-
-Click the name of any case
-Click on document tab
-Click upload button
 Choose any type of file to upload
-
-Corresponding case page is opened
-Document tab is brought up
-Your computer’s file explorer is open up
 Depending on what is being uploaded
 
 Click the … button 

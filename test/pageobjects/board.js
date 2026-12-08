@@ -1,7 +1,6 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
 
-class BoardView extends Page {
+class BoardView {
     get openCases () {
         return $('button[data-testid="vert-nav-cases"]'); // 
     } 
@@ -15,11 +14,11 @@ class BoardView extends Page {
     }
 
     get caseLinks () {
-        return $$('.fui-Link')
+        return $$('button.fui-Link')
     }
 
     get newColumn () {
-        return $('div[data-testid="cases-board-column-New-New"]')
+        return $$('div[data-testid="cases-board-column-New-New"] .fui-Text")[0]')
     }
     get activeColumn () {
         return $('div[data-testid="cases-board-column-Active-Active"]')
@@ -39,9 +38,18 @@ class BoardView extends Page {
         return $$(`div[data-testid^="cases-board-"]`)
     }
 
+    columns(columnName) {
+        return $(`div[data-testid="cases-board-${columnName}"]`)
+    }
+    
+
+
+    get columnname () {
+        return $$('')
+    }
 
     get status () {
-        return $('span" ^Status: " "%"')
+        return $('span*=Status:')
     }
 
     //fui-Text only column titles

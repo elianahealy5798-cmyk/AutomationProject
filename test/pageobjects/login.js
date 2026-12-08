@@ -1,7 +1,5 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
-
-class LoginPage extends Page {
+class LoginPage {
     get inputUsername () {
         return $('input[data-testid="login-username"]'); // 
     }
@@ -25,8 +23,8 @@ class LoginPage extends Page {
         
     }
     open () {
-        return super.open('login');
-    }
+        return browser.url(`https://app.thecasework.com`)
+        }
 
     async logout() {
         await this.logoutLink.click();

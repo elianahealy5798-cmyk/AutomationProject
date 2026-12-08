@@ -1,16 +1,19 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
 
-class CaseDocuments extends Page {
+class CaseDocuments{
+    get dashboard () {
+        return $(`button[data-testid="vert-nav-dashboard"]`)
+    }
+
     get caseDocumentsButton () {
         return $('button[value="caseDocuments"]'); 
     } 
 
-     get uploadButton () {
+    get uploadButton () {
         return $('button[data-testid="documents-upload-btn"]'); 
     } 
 
-     get moreButton () {
+    get moreButton () {
         return $('button[data-testid="documents-more-options-button"]'); 
     } 
 
@@ -33,9 +36,9 @@ class CaseDocuments extends Page {
     get restoreButton () {
         return $('div[data-testid="documents-restore-selected-btn"]')
     }
-    
-    
 
+    
+    
     
 }
 
