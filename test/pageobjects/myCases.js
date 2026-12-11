@@ -1,8 +1,7 @@
 import { $ } from '@wdio/globals'
-import Page from './page.js';
 
 
-class MyCases extends Page {
+class MyCases{
     get createCase () {
         return $('button[data-testid="link-button-Create Case"]')
     }
@@ -14,15 +13,15 @@ class MyCases extends Page {
 
 
     get xButton () {
-        return $('*[@id=^"infolabel- "]/span/span[2]/button')
+        return $('.fui-Input__contentAfter')
     }
 
     get caseLink () {
-        return $$('class^="fui-Link"')
+        return $$('.fui-Link')
     }
 
     get allGridRows() {
-        return $$('class^="fui-DataGridRow fui-TableRow');
+        return $$('.fui-DataGridBody.fui-TableBody > .fui-DataGridRow.fui-TableRow');
     }
 
     get allGridRowsText() {
@@ -33,8 +32,15 @@ class MyCases extends Page {
         return $$('.fui-DataGridHeader [role="columnheader"]') 
     }
 
-    headers = await this.columnHeaders
-    rows = await this.allGridRows
+    async getRowPositions(position) {
+        const rows = await this.allGridRows
+        return rows[position - 1]
+    }
+
+    filters = ['r', '', ' ', '@']
+
+    // headers = await this.columnHeaders
+    // rows = await this.allGridRows
 
     //`([//div[@--][------][0])` example
     // role=row[anychild][]
