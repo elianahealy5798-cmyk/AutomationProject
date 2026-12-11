@@ -37,7 +37,10 @@ class CaseDocuments{
         return $('div[data-testid="documents-restore-selected-btn"]')
     }
 
-    
+    get fileUpload() {
+        return $(`input[type="file"]`)
+    }
+
     
     
 }

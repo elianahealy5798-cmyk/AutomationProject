@@ -138,7 +138,9 @@ Nothing happens
         await CaseDocuments.caseDocumentsButton.click()
     })  
     it('upload', async () => {
-        await CaseDocuments.uploadButton.click()
+        const filePath = `/Volumes/STUFF/test.txt`//D:\\STUFF\\test.txt for windows 
+        console.log('Is clickable/displayed?', await CaseDocuments.fileUpload.isDisplayed());
+        await CaseDocuments.fileUpload.setValue(filePath)
     })
     it('other options', async () => {
         await CaseDocuments.moreButton.click()
