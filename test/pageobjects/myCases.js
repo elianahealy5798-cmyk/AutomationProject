@@ -39,11 +39,6 @@ class MyCases{
 
     filters = ['r', '', ' ', '@']
 
-    // headers = await this.columnHeaders
-    // rows = await this.allGridRows
-
-    //`([//div[@--][------][0])` example
-    // role=row[anychild][]
 }
 
 
