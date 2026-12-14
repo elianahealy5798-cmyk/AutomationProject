@@ -1,4 +1,5 @@
 import { browser,expect } from '@wdio/globals'
+import path from 'path';
 import LoginPage from '../pageobjects/login.js'
 import MyCases from '../pageobjects/myCases.js'
 import CaseDocuments from '../pageobjects/documents.js'
@@ -137,10 +138,12 @@ Nothing happens
         await MyCases.allGridRows[0].doubleClick()
         await CaseDocuments.caseDocumentsButton.click()
     })  
-    it('upload', async () => {
+        it('upload', async () => {
         const filePath = `/Volumes/STUFF/test.txt`//D:\\STUFF\\test.txt for windows 
-        console.log('Is clickable/displayed?', await CaseDocuments.fileUpload.isDisplayed());
-        await CaseDocuments.fileUpload.setValue(filePath)
+        const fileName = path.basename(filePath)
+
+        await CaseDocuments.fileUpload.addValue(filePath)
+        await expect(CaseDocuments.fileName).toHaveText(fileName, { containing: true });
     })
     it('other options', async () => {
         await CaseDocuments.moreButton.click()
