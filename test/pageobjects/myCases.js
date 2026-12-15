@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { $,browser } from '@wdio/globals'
 
 
 class MyCases{
@@ -30,12 +30,45 @@ class MyCases{
         return $$('.fui-DataGridHeader [role="columnheader"]') 
     }
 
+    row = await this.allGridRows
+    lastRow = this.row[this.row.length - 1]
+    rowCount = await this.row.length
+    filters = ['r', '', ' ', '@']
+
     async getRowPositions(position) {
-        const rows = await this.allGridRows
-        return rows[position - 1]
+        return row[position - 1]
     }
 
-    filters = ['r', '', ' ', '@']
+    
+    async create () {
+        await this.createCase.click()
+    }
+    
+
+    async scroll () {
+        await this.lastRow.scrollIntoView();
+    }
+
+    async clickCases () {
+    for (let position = 1; position <= this.rowCount; position++) {
+        const rowpos = await this.getRowPositions(position)
+        await this.getRowPositions(position);
+        await rowpos.doubleClick();
+
+        await browser.back();
+    }}
+    
+    async filter () {
+        for (const filters of this.filters) {
+            await this.xButton.click()
+            
+            await this.textBox.setValue(filters)
+
+            const names = await $$(this.allGridRows).map(el => el.getText())
+            return names.length > 0 && names.every(n => n.toLowerCase().includes(filters))
+        }
+
+    }
 
 }
 

@@ -1,4 +1,4 @@
-import { $ } from '@wdio/globals'
+import { browser,$ } from '@wdio/globals'
 class LoginPage {
     get inputUsername () {
         return $('input[data-testid="login-username"]'); // 
@@ -17,14 +17,16 @@ class LoginPage {
     }
 
     async login (username, password) {
+        await browser.deleteAllCookies()
+        await browser.maximizeWindow()
         await this.inputUsername.setValue(username);
         await this.inputPassword.setValue(password);
         await this.btnSubmit.click();
         
     }
-    open () {
-        return browser.url(`https://app.thecasework.com`)
-        }
+    go () {
+        return browser.url(`https://app.thecasework.com`)   
+    }
 
     async logout() {
         await this.logoutLink.click();
