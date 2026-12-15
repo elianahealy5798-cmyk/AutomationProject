@@ -1,4 +1,5 @@
 import { browser,expect } from '@wdio/globals'
+import path from 'path';
 import LoginPage from '../pageobjects/login.js'
 import MyCases from '../pageobjects/myCases.js'
 import CaseDocuments from '../pageobjects/documents.js'
@@ -26,6 +27,7 @@ describe('MyCases test', () => {
             const row = await MyCases.getRowPositions(position)
             await MyCases.getRowPositions(position);
             await row.doubleClick();
+
             await browser.back();
     }})
     it('scroll to last case', async () => {
@@ -34,6 +36,7 @@ describe('MyCases test', () => {
         await lastRow.scrollIntoView();
         await expect(lastRow).toBeDisplayedInViewport();
     })
+
     it('search filter', async () => {
         for (const filters of MyCases.filters) {
             await MyCases.xButton.click()
@@ -73,31 +76,35 @@ describe('Board test', () => {
         await BoardView.board.click()
         await BoardView.toastPopup.waitForDisplayed({ timeout: 5000 })
         const name = await column[column.length - 1].getAttribute('aria-label');
-        const link = await BoardView.getCaseLinks(column[column.length - 1]);
+        const links = await BoardView.getCaseLinks(column[column.length - 1]).getElements();
         const statusName = name.replace(' cases', '');
         
-        await link.click();
+        await links[links.length - 1].click();
         await expect(BoardView.status).toHaveText(statusName, { containing: true });
         await browser.back();
         await BoardView.board.click()
 
-     })})
 
- describe('Documents test', () => {
+    })})
+
+describe('Documents test', () => {
     it('bring to documents', async () => {
         await CaseDocuments.dashboard.click()
         await MyCases.allGridRows[0].doubleClick()
         await CaseDocuments.caseDocumentsButton.click()
     })  
     it('upload', async () => {
-        await CaseDocuments.uploadButton.click()
+        const fileName = path.basename(CaseDocuments.filePath)
+        await CaseDocuments.fileUpload.addValue(CaseDocuments.filePath)
+        await expect(CaseDocuments.fileName).toHaveText(fileName, { containing: true });
     })
     it('other options', async () => {
         await CaseDocuments.moreButton.click()
-        await CaseDocuments.refreshButton.click()
+        await CaseDocuments.buttons(CaseDocuments.actions[0]).click()
+    
 
         await LoginPage.logout()
-     })})
+    })})
 
 
 

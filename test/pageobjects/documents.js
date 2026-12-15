@@ -17,29 +17,27 @@ class CaseDocuments{
         return $('button[data-testid="documents-more-options-button"]'); 
     } 
 
-    get refreshButton () {
-        return $('div[data-testid="documents-refresh-btn"]')
-    }
-
-    get adminButton () {
-        return $('div[data-testid="documents-admin-actions-submenu"]')
-    }
-
     get deletedButton () {
         return $('div[data-testid="view-edit-case-delete-menu-item"]')
     }
 
-    get purgeButton () {
-        return $('div[data-testid="documents-purge-selected-btn"]')
+
+    buttons(action){
+        return $(`div[data-testid="documents-${action}"]`)
     }
 
-    get restoreButton () {
-        return $('div[data-testid="documents-restore-selected-btn"]')
+    actions = [`refresh-btn`, `admin-actions-submenu`, `purge-selected-btn`, `restore-selected-btn`]
+
+    get fileUpload() {
+        return $(`input[type="file"]`)
     }
 
+    get fileName() {
+        return $$(`button.fui-Link`)
+    }
     
-    
-    
+    filePath = `F:\\uploadTest\\test.txt`
+   // /Volumes/STUFF/uploadTest/test.txt for mac, files come from my thumbdrive
 }
 
 export default new CaseDocuments();

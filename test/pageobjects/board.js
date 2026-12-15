@@ -9,6 +9,10 @@ class BoardView {
         return $('button[value="board"]')
     }
 
+    get case () {
+        return $('div[data-testid^="cases-board-card-"]')
+    }
+
     get caseLinks () {
         return $$('button.fui-Link')
     }
@@ -20,7 +24,6 @@ class BoardView {
     get columns () {
         return $$('div[data-testid^="cases-board-column-"]')
     }
-
 
     getCaseLinks(column) {
         return column.$$('button.fui-Link');
@@ -41,7 +44,7 @@ class BoardView {
     get toastText () {
         return $(`[.fui-ToastBody]`)
     }
-
+    
     async goToBoard() {
         await this.openCases.click();
         await this.board.click();

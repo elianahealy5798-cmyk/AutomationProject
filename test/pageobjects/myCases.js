@@ -6,11 +6,9 @@ class MyCases{
         return $('button[data-testid="link-button-Create Case"]')
     }
 
-
     get textBox () {
         return $('input[data-testid="search-input"]')
     }
-
 
     get xButton () {
         return $('.fui-Input__contentAfter')
