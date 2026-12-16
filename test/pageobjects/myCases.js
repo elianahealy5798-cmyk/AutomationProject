@@ -14,8 +14,16 @@ class MyCases{
         return $('.fui-Input__contentAfter')
     }
 
-    get caseLink () {
+    get caseLinks () {
         return $$('.fui-Link')
+    }
+
+    get caseNames () {
+        return $$('.fui-Link .fui-Text')
+    }
+
+    get caseTitle () {
+        return $(`.fui-Title2`)
     }
 
     get allGridRows() {
@@ -30,32 +38,34 @@ class MyCases{
         return $$('.fui-DataGridHeader [role="columnheader"]') 
     }
 
-    row = await this.allGridRows
-    lastRow = this.row[this.row.length - 1]
-    rowCount = await this.row.length
     filters = ['r', '', ' ', '@']
 
-    async getRowPositions(position) {
-        return row[position - 1]
+    async getRowPositions(i) {
+        return row[i - 1]
     }
 
+    async back () {
+        await browser.back();
+    }
     
     async create () {
         await this.createCase.click()
     }
-    
 
     async scroll () {
-        await this.lastRow.scrollIntoView();
+        await this.allGridRows[this.allGridRows - 1].scrollIntoView();
     }
 
-    async clickCases () {
-    for (let position = 1; position <= this.rowCount; position++) {
-        const rowpos = await this.getRowPositions(position)
-        await this.getRowPositions(position);
-        await rowpos.doubleClick();
-
-        await browser.back();
+    
+    
+    async clickCases(pass) {
+        const rowCount = await this.allGridRows.length
+        for (let i = 0; i < rowCount; i++) {
+            const expectedName = (await this.caseNames[i].getText()).trim();
+            const clickName = await this.caseLinks[i]
+            await clickName.click();
+            await pass(this.caseTitle, expectedName)
+            await browser.back();
     }}
     
     async filter () {
@@ -69,7 +79,7 @@ class MyCases{
         }
 
     }
-
+    
 }
 
 

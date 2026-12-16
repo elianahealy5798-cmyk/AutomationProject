@@ -66,14 +66,15 @@ class BoardView {
             }}
     }
 
-        cardsElem = await this.boardPart(this.caseParts[1]).getElements()
-        columnsElem = await this.boardPart(this.caseParts[0]).getElements()
-        lastColumn = await this.columnsElem[this.columnsElem.length - 1]
-        lastName = await this.lastColumn.getAttribute('aria-label');
-        lastLink = await this.getCaseLinks(this.lastColumn).getElements();
-        laststatusName = await this.lastName.replace(' cases', '');
+      
 
     async dragLastCheck () {
+        const cardsElem = await this.boardPart(this.caseParts[1]).getElements()
+        const columnsElem = await this.boardPart(this.caseParts[0]).getElements()
+        const lastColumn = await columnsElem[columnsElem.length - 1]
+        const lastName = await lastColumn.getAttribute('aria-label');
+        const lastLink = await this.getCaseLinks(lastColumn).getElements();
+        const laststatusName = await lastName.replace(' cases', '');
         await this.cardsElem[0].dragAndDrop(this.lastColumn)
         await this.toastPopup.waitForDisplayed({ timeout: 15000 }).catch(() => browser.refresh());
         await this.board.click()

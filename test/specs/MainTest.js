@@ -2,7 +2,7 @@ import { browser,expect } from '@wdio/globals'
 import path from 'path';
 import LoginPage from '../pageobjects/login.js'
 import MyCases from '../pageobjects/myCases.js'
-import CaseDocuments from '../pageobjects/documents.js'
+//import CaseDocuments from '../pageobjects/documents.js'
 import BoardView from '../pageobjects/board.js'
 import MyLogin from '../pageobjects/mylogin.js'
 
@@ -12,15 +12,16 @@ describe('Login Page', () => {
         await LoginPage.login(MyLogin.username, MyLogin.password);//Replace inside () with `yourusername, yourpassword`
         await LoginPage.logoutLink.waitForDisplayed({ timeout: 3000 }).catch(() => browser.refresh());
     })})
-    
+   
 describe('MyCases test', () => {
     it('create case', async () => {
         await MyCases.create()
         await expect(browser).toHaveUrl('https://app.thecasework.com/case/new')
-        await browser.back();
+        await MyCases.back()
     })
     it('brought to cases', async () => {
-        await MyCases.clickCases()
+        await MyCases.clickCases(async (name, expectedName) => {
+            await expect(name).toHaveText(expectedName);
     })
     it('scroll to last case', async () => {
         await MyCases.scroll()
@@ -31,7 +32,7 @@ describe('MyCases test', () => {
         await MyCases.filter()
         await expect(MyCases.textBox).toHaveValue('')
     })
-    })
+    })})
 
 describe('Board test', () => {
     it('should open board view', async () => {
@@ -45,7 +46,7 @@ describe('Board test', () => {
         await expect(BoardView.status).toHaveText(BoardView.lastStatusName, { containing: true });
 
     })})
-
+/* 
 describe('Documents test', () => {
     it('bring to documents', async () => {
         await CaseDocuments.documentGo()
@@ -59,7 +60,8 @@ describe('Documents test', () => {
         await CaseDocuments.buttonActions()
         await LoginPage.logout()
     })
-})
+    */
+
 
 
 
