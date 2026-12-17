@@ -18,7 +18,9 @@ class CaseDocuments {
     get fileName() {
         return $$(`button.fui-Link`)
     }
+    divactions = [`refresh-btn`, `admin-actions-submenu`, `purge-selected-btn`, `restore-selected-btn`]
 
+    buttonActions = [`vert-nav-dashboard`, `documents-upload-btn`, `documents-more-options-button`]
     buttons(buttonActions) {
         return $(`button[data-testid="${buttonActions}"]`)
     }
@@ -26,11 +28,9 @@ class CaseDocuments {
         return $(`div[data-testid="documents-${divActions}"]`)
     }
 
-    divactions = [`refresh-btn`, `admin-actions-submenu`, `purge-selected-btn`, `restore-selected-btn`]
+    
 
-    buttonActions = [`vert-nav-dashboard`, `documents-upload-btn`, `documents-more-options-button`,]
-
-    filePath = `F:\\uploadTest\\test.txt`
+    filePath = `/Volumes/STUFF/uploadTest/test.txt`
     // /Volumes/STUFF/uploadTest/test.txt for mac, files come from my thumbdrive
 
     fileName = path.basename(this.filePath) 

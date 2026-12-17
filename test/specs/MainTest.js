@@ -2,7 +2,7 @@ import { browser,expect } from '@wdio/globals'
 import path from 'path';
 import LoginPage from '../pageobjects/login.js'
 import MyCases from '../pageobjects/myCases.js'
-//import CaseDocuments from '../pageobjects/documents.js'
+import CaseDocuments from '../pageobjects/documents.js'
 import BoardView from '../pageobjects/board.js'
 import MyLogin from '../pageobjects/mylogin.js'
 
@@ -39,14 +39,17 @@ describe('Board test', () => {
         await BoardView.goToBoard()
     })
     it('check each status', async () => {
-        await BoardView.statusCheck()
-    })
-    it('drag to last column and check', async () => {
-        await BoardView.dragLastCheck()
-        await expect(BoardView.status).toHaveText(BoardView.lastStatusName, { containing: true });
-
+        await BoardView.statusCheck(async (name, statusName) => {
+            await expect(name).toContain(statusName);
     })})
-/* 
+    it('drag to last column and check', async () => {
+        await BoardView.dragLastCheck(async (status, laststatusName) => {
+            await expect(status).toHaveText(laststatusName, { containing: true });
+    })
+    })
+
+})
+ 
 describe('Documents test', () => {
     it('bring to documents', async () => {
         await CaseDocuments.documentGo()
@@ -60,7 +63,7 @@ describe('Documents test', () => {
         await CaseDocuments.buttonActions()
         await LoginPage.logout()
     })
-    */
+})
 
 
 

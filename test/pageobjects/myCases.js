@@ -3,7 +3,7 @@ import { $,browser } from '@wdio/globals'
 
 class MyCases{
     get createCase () {
-        return $('button[data-testid="link-button-Create Case"]')
+        return $('button[data-testid="my-cases-create-case-button"]')
     }
 
     get textBox () {

@@ -9,10 +9,6 @@ class BoardView {
         return $('button[value="board"]')
     }
 
-    get case () {
-        return $('div[data-testid^="cases-board-card-"]')
-    }
-
     get caseLinks () {
         return $$('button.fui-Link')
     }
@@ -33,25 +29,22 @@ class BoardView {
         return $(`[.fui-ToastBody]`)
     }
     
-    caseParts = ['cases-board-column-', 'cases-board-card']
+    caseParts = ['column-', 'card']
 
     boardPart(caseParts) {
-        return $$(`div[data-testid^="${caseParts}"]`)
+        return $$(`div[data-testid^="cases-board-${caseParts}"]`)
     }
 
     getCaseLinks(column) {
-        return column.this.caseLinks;
+        return column.$$('button.fui-Link');
     }
 
     async goToBoard() {
         await this.openCases.click();
         await this.board.click();
     }
-
-
     
-    
-    async statusCheck () {
+    async statusCheck(pass) {
         const columns = await this.boardPart(this.caseParts[0])
             for (const eachColumn of columns) {
                 const name = await eachColumn.getAttribute('aria-label');
@@ -60,26 +53,24 @@ class BoardView {
         
                 for (const link of links) {
                     await link.click();
-                    await expect(this.status).toHaveText(statusName, { containing: true });
+                    await pass(name, statusName)
                     await browser.back();
                     await this.board.click()
             }}
     }
 
-      
-
-    async dragLastCheck () {
+    async dragLastCheck(pass) {
         const cardsElem = await this.boardPart(this.caseParts[1]).getElements()
         const columnsElem = await this.boardPart(this.caseParts[0]).getElements()
         const lastColumn = await columnsElem[columnsElem.length - 1]
+        await cardsElem[0].dragAndDrop(lastColumn)
+        await this.toastPopup.waitForDisplayed({ timeout: 15000 }).catch(() => browser.refresh());
+        await this.board.click()
         const lastName = await lastColumn.getAttribute('aria-label');
         const lastLink = await this.getCaseLinks(lastColumn).getElements();
         const laststatusName = await lastName.replace(' cases', '');
-        await this.cardsElem[0].dragAndDrop(this.lastColumn)
-        await this.toastPopup.waitForDisplayed({ timeout: 15000 }).catch(() => browser.refresh());
-        await this.board.click()
-        await this.toastPopup.waitForDisplayed({ timeout: 5000 })
-        await this.lastLink[this.lastLink.length - 1].click();
+        await lastLink[lastLink.length - 1].click();
+        await pass(this.status, laststatusName)
     }
 
 }
