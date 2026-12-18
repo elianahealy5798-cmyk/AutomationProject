@@ -56,8 +56,6 @@ class MyCases{
         await this.allGridRows[this.allGridRows - 1].scrollIntoView();
     }
 
-    
-    
     async clickCases(pass) {
         const rowCount = await this.allGridRows.length
         for (let i = 0; i < rowCount; i++) {
@@ -71,14 +69,10 @@ class MyCases{
     async filter () {
         for (const filters of this.filters) {
             await this.xButton.click()
-            
             await this.textBox.setValue(filters)
-
             const names = await $$(this.allGridRows).map(el => el.getText())
             return names.length > 0 && names.every(n => n.toLowerCase().includes(filters))
-        }
-
-    }
+        }}
     
 }
 

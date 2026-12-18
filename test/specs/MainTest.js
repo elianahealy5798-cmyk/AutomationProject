@@ -1,5 +1,4 @@
 import { browser,expect } from '@wdio/globals'
-import path from 'path';
 import LoginPage from '../pageobjects/login.js'
 import MyCases from '../pageobjects/myCases.js'
 import CaseDocuments from '../pageobjects/documents.js'
@@ -12,7 +11,7 @@ describe('Login Page', () => {
         await LoginPage.login(MyLogin.username, MyLogin.password);//Replace inside () with `yourusername, yourpassword`
         await LoginPage.logoutLink.waitForDisplayed({ timeout: 3000 }).catch(() => browser.refresh());
     })})
-   
+
 describe('MyCases test', () => {
     it('create case', async () => {
         await MyCases.create()
@@ -49,24 +48,18 @@ describe('Board test', () => {
     })
 
 })
- 
+
 describe('Documents test', () => {
     it('bring to documents', async () => {
         await CaseDocuments.documentGo()
     })  
     it('upload', async () => {
         await CaseDocuments.upload()
-        await expect(CaseDocuments.fileName).toHaveText(fileName, { containing: true });
+        await expect(CaseDocuments.fileonDocName).toHaveText(CaseDocuments.fileName, { containing: true });
     })
     
     it('other options', async () => {
-        await CaseDocuments.buttonActions()
+        await CaseDocuments.actions()
         await LoginPage.logout()
     })
 })
-
-
-
-
-    
-    

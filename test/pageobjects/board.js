@@ -2,7 +2,7 @@ import { browser,$ } from '@wdio/globals'
 
 class BoardView {
     get openCases () {
-        return $('button[data-testid="vert-nav-cases"]'); // 
+        return $('button[data-testid="vert-nav-cases"]');
     } 
 
     get board () {
@@ -50,7 +50,6 @@ class BoardView {
                 const name = await eachColumn.getAttribute('aria-label');
                 const links = await this.getCaseLinks(eachColumn);
                 const statusName = name.replace(' cases', '');
-        
                 for (const link of links) {
                     await link.click();
                     await pass(name, statusName)
